@@ -11,6 +11,8 @@
     <a href="{{ route('penghuni.index') }}" style="text-decoration: none; padding: 6px 12px; background-color: #6c757d; color: white; border-radius: 4px; display: inline-block; margin-bottom: 15px;">&larr; Kembali</a>
 
     <form action="{{ route('penghuni.store') }}" method="POST">
+        @csrf
+
         <div style="margin-bottom: 10px;">
             <label><b>Nama Lengkap</b></label><br>
             <input type="text" name="nama_lengkap" style="width: 100%; padding: 5px;" required>
