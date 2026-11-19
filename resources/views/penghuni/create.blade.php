@@ -3,61 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Penghuni Kos</title>
+    <title>Tambah Penghuni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h2>Form Tambah Penghuni Kos</h2>
+<body class="bg-light">
+    <div class="container py-5" style="max-width: 680px;">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Tambah Data Penghuni</h4>
+            </div>
+            <div class="card-body">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-    <a href="{{ route('penghuni.index') }}" style="text-decoration: none; padding: 6px 12px; background-color: #6c757d; color: white; border-radius: 4px; display: inline-block; margin-bottom: 15px;">&larr; Kembali</a>
+                <form action="{{ route('penghuni.store') }}" method="POST">
+                    @csrf
 
-    <form action="{{ route('penghuni.store') }}" method="POST">
-        <div style="margin-bottom: 10px;">
-            <label><b>Nama Lengkap</b></label><br>
-            <input type="text" name="nama_lengkap" style="width: 100%; padding: 5px;" required>
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" name="nama_lengkap" class="form-control" value="{{ old('nama_lengkap') }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">No. KTP</label>
+                        <input type="text" name="no_ktp" class="form-control" value="{{ old('no_ktp') }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pekerjaan</label>
+                        <input type="text" name="pekerjaan" class="form-control" value="{{ old('pekerjaan') }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">No. HP</label>
+                        <input type="text" name="no_hp" class="form-control" value="{{ old('no_hp') }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kontak Darurat</label>
+                        <input type="text" name="kontak_darurat" class="form-control" value="{{ old('kontak_darurat') }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hubungan Kontak Darurat</label>
+                        <input type="text" name="hubungan_kontak_darurat" class="form-control" value="{{ old('hubungan_kontak_darurat') }}" required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Simpan</button>
+                        <a href="{{ route('penghuni.index') }}" class="btn btn-secondary">Kembali</a>
+                    </div>
+                </form>
+            </div>
         </div>
-
-        <!-- Bagian No KTP yang sudah ditambah validasi angka -->
-        <div style="margin-bottom: 10px;">
-            <label><b>No KTP</b> <span style="color: red; font-size: 12px;">*Hanya angka</span></label><br>
-            <input type="text" name="no_ktp" style="width: 100%; padding: 5px;" required 
-                   pattern="[0-9]+" title="Hanya boleh diisi dengan angka" 
-                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-        </div>
-
-        <div style="margin-bottom: 10px;">
-            <label><b>Pekerjaan</b></label><br>
-            <input type="text" name="pekerjaan" style="width: 100%; padding: 5px;" required>
-        </div>
-
-        <!-- Bagian No HP yang sudah ditambah validasi angka -->
-        <div style="margin-bottom: 10px;">
-            <label><b>No HP</b> <span style="color: red; font-size: 12px;">*Hanya angka</span></label><br>
-            <input type="text" name="no_hp" style="width: 100%; padding: 5px;" required 
-                   pattern="[0-9]+" title="Hanya boleh diisi dengan angka" 
-                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-        </div>
-
-        <!-- Bagian Kontak Darurat yang sudah ditambah validasi angka -->
-        <div style="margin-bottom: 10px;">
-            <label><b>Kontak Darurat (No HP)</b> <span style="color: red; font-size: 12px;">*Hanya angka</span></label><br>
-            <input type="text" name="kontak_darurat" style="width: 100%; padding: 5px;" required 
-                   pattern="[0-9]+" title="Hanya boleh diisi dengan angka" 
-                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-        </div>
-
-        <div style="margin-bottom: 15px;">
-            <label><b>Hubungan Kontak Darurat</b></label><br>
-            <select name="hubungan_kontak_darurat" style="width: 100%; padding: 6px;" required>
-                <option value="" disabled selected>-- Pilih Hubungan --</option>
-                <option value="Orang Tua">Orang Tua</option>
-                <option value="Saudara Kandung">Saudara Kandung</option>
-                <option value="Suami / Istri">Suami / Istri</option>
-                <option value="Kerabat">Kerabat</option>
-                <option value="Teman">Teman</option>
-            </select>
-        </div>
-
-        <button type="submit" style="padding: 8px 16px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Simpan Data</button>
-    </form>
+    </div>
 </body>
 </html>

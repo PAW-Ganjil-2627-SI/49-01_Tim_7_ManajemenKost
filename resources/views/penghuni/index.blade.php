@@ -2,66 +2,83 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Data Penghuni Kos</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
-        th { background-color: #f4f4f4; }
-        .btn { padding: 6px 10px; text-decoration: none; border-radius: 4px; color: white; font-size: 13px; }
-        .btn-tambah { background-color: #28a745; display: inline-block; margin-bottom: 10px; }
-        .btn-edit { background-color: #ffc107; color: black; }
-        .btn-hapus { background-color: #dc3545; border: none; cursor: pointer; padding: 6px 10px; color: white; border-radius: 4px;}
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Penghuni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 8px;">
-    <span>Selamat datang, <b>{{ Auth::user()->name }}</b>!</span>
-    
-    <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-        @csrf
-        <button type="submit" style="padding: 8px 15px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
-            Logout
-        </button>
-    </form>
-</div>
-    <h2>Manajemen Data Penghuni Kos</h2>
-    <a href="{{ route('penghuni.create') }}" class="btn btn-tambah">+ Tambah Penghuni Baru</a>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('penghuni.index') }}">Sistem Kos</a>
+            <div class="d-flex gap-2">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
 
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama Lengkap</th>
-                <th>No KTP</th>
-                <th>Pekerjaan</th>
-                <th>No HP</th>
-                <th>Kontak Darurat</th>
-                <th>Hubungan</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($penghunis as $index => $p)
-            <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ $p->nama_lengkap }}</td>
-                <td>{{ $p->no_ktp }}</td>
-                <td>{{ $p->pekerjaan }}</td>
-                <td>{{ $p->no_hp }}</td>
-                <td>{{ $p->kontak_darurat }}</td>
-                <td>{{ $p->hubungan_kontak_darurat }}</td>
-                <td>
-                    <a href="{{ route('penghuni.edit', $p->id) }}" class="btn btn-edit">Edit</a>
-                    <form action="{{ route('penghuni.destroy', $p->id) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn-hapus" onclick="return confirm('Yakin ingin menghapus?')">Hapus</button>
-                    </form>
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">Data Penghuni</h3>
+            <a href="{{ route('penghuni.create') }}" class="btn btn-primary">+ Tambah Penghuni</a>
+        </div>
+
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th width="50">No</th>
+                                <th>Nama Lengkap</th>
+                                <th>No. KTP</th>
+                                <th>Pekerjaan</th>
+                                <th>No. HP</th>
+                                <th>Kontak Darurat</th>
+                                <th>Hubungan</th>
+                                <th width="150">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($penghunis as $index => $penghuni)
+                                <tr>
+                                    <td>{{ $index + 1 }}</td>
+                                    <td>{{ $penghuni->nama_lengkap }}</td>
+                                    <td>{{ $penghuni->no_ktp }}</td>
+                                    <td>{{ $penghuni->pekerjaan }}</td>
+                                    <td>{{ $penghuni->no_hp }}</td>
+                                    <td>{{ $penghuni->kontak_darurat }}</td>
+                                    <td>{{ $penghuni->hubungan_kontak_darurat }}</td>
+                                    <td>
+                                        <a href="{{ route('penghuni.edit', $penghuni->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                        <form action="{{ route('penghuni.destroy', $penghuni->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus data ini?')">Hapus</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted py-4">Belum ada data penghuni.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
