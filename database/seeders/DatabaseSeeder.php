@@ -3,23 +3,51 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Akun Admin Utama (bisa akses Dashboard Admin -> Penghuni & Kamar)
+        User::updateOrCreate(
+            ['email' => 'admin@kos.com'],
+            [
+                'name' => 'Admin Kos',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Akun Admin/Staff Desta (jika Desta pakai akun terpisah untuk testing)
+        User::updateOrCreate(
+            ['email' => 'desta@kos.com'],
+            [
+                'name' => 'Admin Desta',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
+
+        // Akun Housekeeper / Staff Penghuni
+        User::updateOrCreate(
+            ['email' => 'housekeeper@kos.com'],
+            [
+                'name' => 'Housekeeper Dendi',
+                'password' => Hash::make('password123'),
+                'role' => 'housekeeper',
+            ]
+        );
+
+        // Akun Pengguna Biasa / Penghuni
+        User::updateOrCreate(
+            ['email' => 'pengguna@kos.com'],
+            [
+                'name' => 'Pengguna Kos',
+                'password' => Hash::make('password123'),
+                'role' => 'pengguna',
+            ]
+        );
     }
 }

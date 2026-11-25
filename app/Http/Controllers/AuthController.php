@@ -2,67 +2,73 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // 1. Tampilkan Form Register
-    public function showRegister()
-    {
-        return view('auth.register'); 
-    }
-
-    // 2. Proses Simpan Data Register
-    public function processRegister(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6'
-        ]);
-
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password) // Password diamankan
-        ]);
-
-        return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
-    }
-
-    // 3. Tampilkan Form Login
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // 4. Proses Pencocokan Login
     public function processLogin(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('penghuni.index'); // Arahkan ke tabel kos jika sukses
+
+            $role = Auth::user()->role;
+
+            if ($role === 'admin' || $role === 'housekeeper') {
+                return redirect()->route('dashboard');
+            }
+
+            return redirect()->route('pengguna.dashboard');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ]);
+            'email' => 'Email atau password tidak sesuai.',
+        ])->onlyInput('email');
     }
 
-    // 5. Proses Logout
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    public function processRegister(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'min:6', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => 'pengguna', // Default register baru sebagai pengguna
+        ]);
+
+        Auth::login($user);
+
+        return redirect()->route('pengguna.dashboard');
+    }
+
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }
