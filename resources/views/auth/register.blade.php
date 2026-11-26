@@ -65,6 +65,19 @@
                                 >
                             </div>
 
+                            <div class="mb-3">
+                                <label for="password_confirmation" class="form-label">Konfirmasi Password</label>
+                                <input
+                                    type="password"
+                                    id="password_confirmation"
+                                    name="password_confirmation"
+                                    class="form-control"
+                                    placeholder="Ulangi password"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+
                             <div class="d-grid mt-4">
                                 <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
                             </div>

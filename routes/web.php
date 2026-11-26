@@ -40,6 +40,18 @@ Route::middleware(['auth', 'role:admin,housekeeper'])->group(function () {
 // Area Pengguna Biasa (Hasil Register / Akun Pengguna)
 Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/beranda-pengguna', function () {
-        return view('dashboard.pengguna');
+        $housekeepers = class_exists(\App\Models\Housekeeper::class)
+            ? \App\Models\Housekeeper::where('status', 'aktif')->get()
+            : collect();
+
+        $inventaris = class_exists(\App\Models\Inventaris::class)
+            ? \App\Models\Inventaris::all()
+            : collect();
+
+        $totalKamar = class_exists(\App\Models\Kamar::class)
+            ? \App\Models\Kamar::count()
+            : 0;
+
+        return view('dashboard.pengguna', compact('housekeepers', 'inventaris', 'totalKamar'));
     })->name('pengguna.dashboard');
 });
