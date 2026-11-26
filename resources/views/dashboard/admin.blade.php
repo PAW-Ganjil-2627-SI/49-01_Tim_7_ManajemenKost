@@ -29,13 +29,13 @@
         </div>
 
         <div class="row g-4">
-            <!-- Kartu Pilihan: Modul Penghuni -->
+            <!-- 1. Modul Penghuni -->
             <div class="col-md-6">
                 <div class="card shadow-sm border-0 h-100">
                     <div class="card-body p-4 d-flex flex-column justify-content-between">
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="badge bg-primary">Modul Penghuni</span>
+                                <span class="badge bg-primary">1. Modul Penghuni</span>
                                 <span class="text-muted small">Total: <strong>{{ $totalPenghuni }}</strong> data</span>
                             </div>
                             <h4 class="card-title fw-bold mt-2">Kelola Data Penghuni</h4>
@@ -52,13 +52,13 @@
                 </div>
             </div>
 
-            <!-- Kartu Pilihan: Modul Kamar -->
+            <!-- 2. Modul Kamar -->
             <div class="col-md-6">
                 <div class="card shadow-sm border-0 h-100">
                     <div class="card-body p-4 d-flex flex-column justify-content-between">
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="badge bg-success">Modul Kamar</span>
+                                <span class="badge bg-success">2. Modul Kamar</span>
                                 <span class="text-muted small">Total: <strong>{{ $totalKamar }}</strong> data</span>
                             </div>
                             <h4 class="card-title fw-bold mt-2">Kelola Data Kamar</h4>
@@ -74,6 +74,64 @@
                             @else
                                 <a href="{{ url('/kamar') }}" class="btn btn-success w-100">
                                     Masuk ke Menu Kamar
+                                </a>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Modul Housekeeper -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">3. Modul Housekeeper</span>
+                                <span class="text-muted small">Total: <strong>{{ $totalHousekeeper ?? 0 }}</strong> data</span>
+                            </div>
+                            <h4 class="card-title fw-bold mt-2">Kelola Data Housekeeper</h4>
+                            <p class="card-text text-muted">
+                                Kelola profil penjaga/staf kos, area penanganan, jadwal shift, dan tugas kebersihan harian.
+                            </p>
+                        </div>
+                        <div class="mt-4">
+                            @if (\Illuminate\Support\Facades\Route::has('housekeeper.index'))
+                                <a href="{{ route('housekeeper.index') }}" class="btn btn-warning text-dark fw-semibold w-100">
+                                    Masuk ke Menu Housekeeper
+                                </a>
+                            @else
+                                <a href="{{ url('/housekeeper') }}" class="btn btn-warning text-dark fw-semibold w-100">
+                                    Masuk ke Menu Housekeeper
+                                </a>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Modul Inventaris -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-info text-dark">4. Modul Inventaris</span>
+                                <span class="text-muted small">Total: <strong>{{ $totalInventaris ?? 0 }}</strong> data</span>
+                            </div>
+                            <h4 class="card-title fw-bold mt-2">Kelola Inventaris Aset Kos</h4>
+                            <p class="card-text text-muted">
+                                Kelola data barang inventaris (AC, kasur, lemari, TV), merek, jumlah, kondisi fisik, dan lokasi penempatan.
+                            </p>
+                        </div>
+                        <div class="mt-4">
+                            @if (\Illuminate\Support\Facades\Route::has('inventaris.index'))
+                                <a href="{{ route('inventaris.index') }}" class="btn btn-info text-dark fw-semibold w-100">
+                                    Masuk ke Menu Inventaris
+                                </a>
+                            @else
+                                <a href="{{ url('/inventaris') }}" class="btn btn-info text-dark fw-semibold w-100">
+                                    Masuk ke Menu Inventaris
                                 </a>
                             @endif
                         </div>
