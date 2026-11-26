@@ -3,37 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Kos</title>
+    <title>Login Sistem Kos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body style="font-family: Arial, sans-serif; display: flex; justify-content: center; margin-top: 50px;">
-    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 350px;">
-        <h2 style="text-align: center;">Login Sistem Kos</h2>
+<body class="bg-light d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="text-center mb-4 fw-bold">Login Sistem Kos</h4>
 
-        @if(session('success'))
-            <div style="color: green; margin-bottom: 10px; text-align: center;">{{ session('success') }}</div>
-        @endif
-        @if($errors->any())
-            <div style="color: red; margin-bottom: 10px; text-align: center;">{{ $errors->first() }}</div>
-        @endif
+                        @if ($errors->any())
+                            <div class="alert alert-danger py-2">
+                                <ul class="mb-0 small">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
-        <form action="{{ route('login.process') }}" method="POST">
-            @csrf
-            <div style="margin-bottom: 15px;">
-                <label><b>Email</b></label><br>
-                <input type="email" name="email" style="width: 100%; padding: 8px;" required>
+                        <form method="POST" action="{{ route('login.process') }}">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control @error('email') is-invalid @enderror"
+                                    value="{{ old('email') }}"
+                                    placeholder="nama@email.com"
+                                    required
+                                    autofocus
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control @error('password') is-invalid @enderror"
+                                    placeholder="Masukkan password"
+                                    required
+                                >
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary">Masuk</button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <p class="text-center mb-0 small text-muted">
+                            Belum punya akun?
+                            <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">Daftar di sini</a>
+                        </p>
+                    </div>
+                </div>
             </div>
-
-            <div style="margin-bottom: 15px;">
-                <label><b>Password</b></label><br>
-                <input type="password" name="password" style="width: 100%; padding: 8px;" required>
-            </div>
-
-            <button type="submit" style="width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Masuk</button>
-        </form>
-
-        <p style="text-align: center; margin-top: 15px;">
-            Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
-        </p>
+        </div>
     </div>
 </body>
 </html>
