@@ -30,6 +30,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Akun Admin/Staff Wira (jika Wira pakai akun terpisah untuk testing)
+        User::updateOrCreate(
+            ['email' => 'wira@kos.com'],
+            [
+                'name' => 'Admin Wira',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
+
         // Akun Housekeeper / Staff Penghuni
         User::updateOrCreate(
             ['email' => 'housekeeper@kos.com'],
