@@ -55,3 +55,7 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
         return view('dashboard.pengguna', compact('housekeepers', 'inventaris', 'totalKamar'));
     })->name('pengguna.dashboard');
 });
+
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
+});
